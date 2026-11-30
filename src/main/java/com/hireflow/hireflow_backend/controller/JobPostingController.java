@@ -27,4 +27,20 @@ public class JobPostingController {
     public ResponseEntity<List<JobPosting>> getJobs(@RequestParam(required = false) String location) {
         return ResponseEntity.ok(jobPostingService.getAllJobs(location));
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<JobPosting> getJobById(@PathVariable Long id) {
+        return ResponseEntity.ok(jobPostingService.getJobById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<JobPosting> updateJob(@PathVariable Long id, @Valid @RequestBody JobPosting job) {
+        return ResponseEntity.ok(jobPostingService.updateJob(id, job));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteJob(@PathVariable Long id) {
+        jobPostingService.deleteJob(id);
+        return ResponseEntity.noContent().build();
+    }
 }
