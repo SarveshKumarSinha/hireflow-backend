@@ -58,4 +58,16 @@ public class JobApplicationService {
         }
         return applicationRepository.findByJobId(jobId);
     }
+    
+    public JobApplication getApplicationById(Long id) {
+        return applicationRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Application not found with id: " + id));
+    }
+
+    public JobApplication updateApplicationStatus(Long id, ApplicationStatus newStatus) {
+        JobApplication application = getApplicationById(id);
+        application.setStatus(newStatus);
+        return applicationRepository.save(application);
+    }
+
 }
