@@ -1,11 +1,29 @@
 package com.hireflow.hireflow_backend.service;
 
-import com.hireflow.hireflow_backend.dto.ApplicationRequest;
-import com.hireflow.hireflow_backend.entity.*;
-import com.hireflow.hireflow_backend.exception.*;
-import com.hireflow.hireflow_backend.repository.*;
-import org.springframework.stereotype.Service;
 import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Service;
+
+import com.hireflow.hireflow_backend.dto.ApplicationRequest;
+import com.hireflow.hireflow_backend.entity.ApplicationStatus;
+import com.hireflow.hireflow_backend.entity.JobApplication;
+import com.hireflow.hireflow_backend.entity.JobPosting;
+import com.hireflow.hireflow_backend.entity.Role;
+import com.hireflow.hireflow_backend.entity.User;
+import com.hireflow.hireflow_backend.exception.BadRequestException;
+import com.hireflow.hireflow_backend.exception.DuplicateResourceException;
+import com.hireflow.hireflow_backend.exception.ResourceNotFoundException;
+import com.hireflow.hireflow_backend.repository.JobPostingRepository;
+import com.hireflow.hireflow_backend.repository.UserRepository;
+
+
+public interface JobApplicationRepository extends JpaRepository<JobApplication, Long> {
+    boolean existsByJobIdAndCandidateId(Long jobId, Long candidateId);
+    List<JobApplication> findByCandidateId(Long candidateId);
+    List<JobApplication> findByJobId(Long jobId);
+}
+
 
 @Service
 public class JobApplicationService {
