@@ -34,6 +34,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Public endpoints
                 .requestMatchers("/api/users/register", "/api/auth/login").permitAll()
+                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+
                 .requestMatchers(HttpMethod.GET, "/api/jobs/**").permitAll()
                 // Recruiter-only endpoints
                 .requestMatchers(HttpMethod.POST, "/api/jobs/**").hasRole("RECRUITER")
