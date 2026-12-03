@@ -1,13 +1,12 @@
 package com.hireflow.hireflow_backend.controller;
 
 import com.hireflow.hireflow_backend.entity.JobPosting;
-import org.springframework.data.domain.Page;
 import com.hireflow.hireflow_backend.service.JobPostingService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/jobs")
@@ -25,8 +24,17 @@ public class JobPostingController {
     }
 
     @GetMapping
-    public ResponseEntity<List<JobPosting>> getJobs(@RequestParam(required = false) String location) {
-        return ResponseEntity.ok(jobPostingService.getAllJobs(location));
+    public ResponseEntity<Page<JobPosting>> getJobs(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) String location,
+            @RequestParam(required = false) String company,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "postedAt") String sortBy,
+            @RequestParam(defaultValue = "desc") String direction) {
+        return ResponseEntity.ok(
+            jobPostingService.searchJobs(title, location, company, page, size, sortBy, direction)
+        );
     }
 
     @GetMapping("/{id}")
@@ -44,19 +52,4 @@ public class JobPostingController {
         jobPostingService.deleteJob(id);
         return ResponseEntity.noContent().build();
     }
-    
-    @GetMapping
-    public ResponseEntity<Page<JobPosting>> getJobs(
-            @RequestParam(required = false) String title,
-            @RequestParam(required = false) String location,
-            @RequestParam(required = false) String company,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "postedAt") String sortBy,
-            @RequestParam(defaultValue = "desc") String direction) {
-        return ResponseEntity.ok(
-            jobPostingService.searchJobs(title, location, company, page, size, sortBy, direction)
-        );
-    }
-
 }
